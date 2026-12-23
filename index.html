@@ -61,7 +61,7 @@ h1{font-size:18px;line-height:1.3;font-weight:600;margin:0 10px 20px}
 @media(max-width:640px){.find{flex:1 1 100%}#add{grid-template-columns:minmax(0,1fr) auto}#nt,.dl{grid-column:1/-1}#add{grid-template-areas:"a a" "d d" "c b"}#nt{grid-area:a}.dl{grid-area:d}#nc{grid-area:c}#nb{grid-area:b}}
 </style>
 <div id="app">
-<nav id="nav" aria-label="檢視"><div><h1>工作紀錄</h1><div class="nv"><a id="p-tasks" href="#tasks">工作待辦</a><div id="tabs" class="tabs"></div><a id="p-rotor" href="#rotor">轉子規格申請</a><div id="rtabs" class="tabs" hidden></div></div><div id="bk"><p>資料只存在這個瀏覽器<br><span id="bkt"></span></p><div><button type="button" id="bkx">備份</button><button type="button" id="bki">匯入</button><input type="file" id="bkf" accept=".json,application/json" hidden></div></div><p id="ver">v1.8（2026/12/23）</p></div></nav>
+<nav id="nav" aria-label="檢視"><div><h1>工作紀錄</h1><div class="nv"><a id="p-tasks" href="#tasks">工作待辦</a><div id="tabs" class="tabs"></div><a id="p-rotor" href="#rotor">轉子規格申請</a><div id="rtabs" class="tabs" hidden></div></div><div id="bk"><p>資料只存在這個瀏覽器<br><span id="bkt"></span></p><div><button type="button" id="bkx">備份</button><button type="button" id="bki">匯入</button><input type="file" id="bkf" accept=".json,application/json" hidden></div><button type="button" id="bka">設定自動備份</button></div><p id="ver">v1.9（2026/12/23）</p></div></nav>
 <div id="main">
 <div id="msg" role="alert" hidden><span id="msgt"></span><button id="retry" type="button">重試</button></div>
 <section id="vtask">
@@ -188,6 +188,28 @@ textarea{width:100%;resize:vertical;display:block}
 <datalist id="l_proj"></datalist><datalist id="l_model"></datalist><datalist id="l_applicant"></datalist><datalist id="l_pd"></datalist>
 </aside></div></section>
 </div></div>
+<style>
+#ab{border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:0;width:min(480px,calc(100% - 32px));box-shadow:0 12px 48px #0005}
+#ab::backdrop{background:#0006}
+#ab form{display:grid;gap:16px;padding:20px}#ab h2{font-size:18px;margin:0}#ab p{margin:0;font-size:14px;color:var(--dim)}
+.ad1{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:8px 8px 8px 12px}.ad1 span{flex:1;overflow-wrap:anywhere}.ad1 button{white-space:nowrap}
+.ad2{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.ad3{display:flex;gap:6px;align-items:center}.ad3 select{flex:1;padding-inline:8px}
+#abm{color:var(--ink)!important}#abm.bad{color:var(--red)!important}#abm:empty{display:none}
+.ad4{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.ad4 button:first-child{margin-inline-end:auto}
+#bk #bka{width:100%;margin-top:6px}#bk #bka.need{background:#fff;color:#12363d;font-weight:600}
+@media(max-width:899px){#bk #bka{width:auto;margin:0}}
+</style>
+<dialog id="ab" aria-labelledby="abh"><form method="dialog" id="abf">
+<h2 id="abh">自動備份</h2>
+<p id="abn" hidden>這個瀏覽器不支援指定資料夾，請改用電腦版 Chrome 或 Edge。</p>
+<label>備份資料夾<span class="ad1"><span id="abd">尚未選擇</span><button type="button" id="abp">選擇資料夾</button></span></label>
+<div class="ad2"><label>週期<select id="abq"><option value="off">關閉</option><option value="day">每天</option><option value="work">週一至週五</option><option value="week">每週</option><option value="month">每月</option></select></label>
+<label id="abwl">星期<select id="abw"></select></label><label id="abml">日期<select id="abo"></select></label>
+<label id="abtl">時間<span class="ad3"><select id="abh1" aria-label="時"></select>:<select id="abh2" aria-label="分"></select></span></label></div>
+<p>網頁開著時才會備份。錯過的時間，會在下次打開網頁時補做一次。</p>
+<p id="abm" role="status"></p>
+<div class="ad4"><button type="button" id="abr">立即備份到資料夾</button><button type="button" id="abx">取消</button><button type="button" class="go" id="abs">儲存設定</button></div>
+</form></dialog>
 <div id="toast" role="status" hidden><span id="tt"></span><button id="undo" type="button">復原</button></div>
 
 <script>
@@ -564,6 +586,83 @@ $('bkf').onchange=async e=>{
   for(const[id,r]of Object.entries(j.rotor||{}))if(/^r-[a-z0-9]+$/.test(id)&&r&&typeof r==='object')take(id,R[id],{kind:KIND[r.kind]?r.kind:'new',verify:r.verify!==false,gs:r.gs!==false,...Object.fromEntries(RF.map(k=>[k,RD.has(k)?D(r[k]):S(r[k])])),created:N(r.created),updated:N(r.updated),samples:A(r.samples).map(x=>({id:/^[a-z0-9]+$/.test(x.id)?x.id:uid(),...Object.fromEntries(SF.map(k=>[k,S(x[k])]))}))});
   toast('匯入完成：新增 '+add+' 筆，更新 '+upd+' 筆'+(same?'，'+same+' 筆已是最新':''));
 };
+
+/* ---- 自動備份：資料夾代號存在 IndexedDB，排程設定存在 localStorage ---- */
+const ls={get(k){try{return JSON.parse(localStorage.getItem('work-log:'+k))}catch{return null}},set(k,v){try{localStorage.setItem('work-log:'+k,JSON.stringify(v))}catch{}}};
+const canDir=typeof self.showDirectoryPicker==='function';
+const kv=(mode,f)=>new Promise((ok,no)=>{const o=indexedDB.open('work-log',1);o.onupgradeneeded=()=>o.result.createObjectStore('kv');o.onerror=()=>no(o.error);
+  o.onsuccess=()=>{const d=o.result,x=d.transaction('kv',mode),q=f(x.objectStore('kv'));x.oncomplete=()=>{d.close();ok(q.result)};x.onerror=()=>{d.close();no(x.error)}}});
+let dir=null,pickDir=null,need=false,abErr='';
+const FQ={day:'每天',work:'週一至週五',week:'每週',month:'每月'},WK='日一二三四五六';
+const opts=(n,f)=>Array.from({length:n},(_,i)=>f(i)).map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
+$('abw').innerHTML=opts(7,i=>[(i+1)%7,'星期'+WK[(i+1)%7]]);$('abo').innerHTML=opts(31,i=>[i+1,(i+1)+' 日']);
+$('abh1').innerHTML=opts(24,i=>[i,pad(i)]);$('abh2').innerHTML=opts(12,i=>[i*5,pad(i*5)]);
+const autoText=c=>!c||c.freq==='off'?'':FQ[c.freq]+(c.freq==='week'?WK[c.dow]:c.freq==='month'?' '+c.dom+' 日':'')+' '+pad(c.h)+':'+pad(c.m);
+// 某一天是否為備份日；每月 29–31 日遇到小月時改在月底
+const isDay=(c,d)=>c.freq==='day'||c.freq==='work'&&d.getDay()%6!==0||c.freq==='week'&&d.getDay()===c.dow||c.freq==='month'&&d.getDate()===Math.min(c.dom,new Date(d.getFullYear(),d.getMonth()+1,0).getDate());
+function lastDue(c,now=new Date()){
+  for(let i=0;i<63;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i,c.h,c.m);if(d<=now&&isDay(c,d))return+d}
+  return 0;
+}
+const pack=()=>JSON.stringify({app:'work-log',format:1,exported:new Date().toISOString(),tasks:T,rotor:R},null,1);
+const count=()=>Object.keys(T).length+Object.keys(R).length;
+async function writeTo(h){
+  saveFields();saveR();const d=new Date(),name='工作紀錄備份_'+ymd(d).replace(/-/g,'')+'_'+pad(d.getHours())+pad(d.getMinutes())+'.json';
+  const f=await h.getFileHandle(name,{create:true}),w=await f.createWritable();
+  try{await w.write(pack());await w.close()}catch(e){await w.abort?.().catch(()=>{});throw e}
+  ls.set('backup',+d);ls.set('autoLast',+d);bkText();return name;
+}
+const why=e=>e?.name==='NotFoundError'?'找不到備份資料夾，請重新選擇':e?.name==='NotAllowedError'?'瀏覽器沒有寫入資料夾的權限':e?.name==='QuotaExceededError'?'磁碟空間不足':'無法寫入備份資料夾';
+function autoUI(){
+  const c=ls.get('auto'),b=$('bka'),t=autoText(c);b.classList.toggle('need',need||!!abErr);
+  b.textContent=need?'允許自動備份':abErr?'自動備份失敗':t?'自動備份：'+t:'設定自動備份';
+}
+async function autoRun(){
+  const c=ls.get('auto');if(!c||c.freq==='off'||!dir||!ready||!rready||!count())return;
+  const due=()=>Math.max(ls.get('autoLast')||0,c.since||0)<lastDue(c);
+  if(!due()){return}
+  const go=async()=>{
+    if(!due())return;
+    try{if(await dir.queryPermission({mode:'readwrite'})!=='granted'){need=true;return}
+      need=false;await writeTo(dir);abErr='';toast('已自動備份到「'+dir.name+'」')}catch(e){abErr=why(e)}
+  };
+  if(navigator.locks)await navigator.locks.request('work-log-auto',{ifAvailable:true},l=>l&&go());else await go();
+  autoUI();
+}
+// 開啟頁面後先確認權限，讓使用者在到點之前就能授權
+async function autoInit(){
+  if(canDir)try{dir=await kv('readonly',s=>s.get('dir'))||null}catch{}
+  const c=ls.get('auto');
+  if(dir&&c&&c.freq!=='off')try{need=await dir.queryPermission({mode:'readwrite'})!=='granted'}catch{}
+  autoUI();autoRun();setInterval(autoRun,20000);
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)autoRun()});
+const msg=(t,bad)=>{$('abm').textContent=t;$('abm').classList.toggle('bad',!!bad)};
+function abShow(){const f=$('abq').value;$('abwl').hidden=f!=='week';$('abml').hidden=f!=='month';$('abtl').hidden=f==='off';$('abd').textContent=pickDir?pickDir.name:'尚未選擇';$('abr').disabled=!pickDir}
+$('abq').onchange=abShow;
+$('bka').onclick=async()=>{
+  if(need&&dir){try{if(await dir.requestPermission({mode:'readwrite'})==='granted'){need=false;autoUI();toast('已允許自動備份');autoRun();return}}catch{}toast('尚未取得資料夾權限，自動備份不會執行');return}
+  const c=ls.get('auto')||{freq:'day',dow:5,dom:1,h:17,m:30};pickDir=dir;
+  $('abq').value=c.freq;$('abw').value=c.dow;$('abo').value=c.dom;$('abh1').value=c.h;$('abh2').value=c.m;
+  $('abn').hidden=canDir;$('abp').disabled=$('abs').disabled=!canDir;msg(abErr,true);abShow();$('ab').showModal();
+};
+$('abp').onclick=async()=>{try{pickDir=await self.showDirectoryPicker({id:'worklog',mode:'readwrite'});msg('');abShow()}catch(e){if(e?.name!=='AbortError')msg('無法使用這個資料夾，請換一個',true)}};
+const grant=async h=>await h.queryPermission({mode:'readwrite'})==='granted'||await h.requestPermission({mode:'readwrite'})==='granted';
+$('abr').onclick=async()=>{
+  if(!ready||!rready)return;
+  try{if(!await grant(pickDir)){msg('需要允許寫入資料夾才能備份',true);return}msg('已備份：'+await writeTo(pickDir));abErr='';autoUI()}catch(e){msg(why(e),true)}
+};
+$('abx').onclick=()=>$('ab').close();
+$('abs').onclick=async()=>{
+  const c={freq:$('abq').value,dow:+$('abw').value,dom:+$('abo').value,h:+$('abh1').value,m:+$('abh2').value,since:Date.now()};
+  if(c.freq!=='off'){
+    if(!pickDir){msg('請先選擇備份資料夾',true);return}
+    try{if(!await grant(pickDir)){msg('需要允許寫入資料夾才能自動備份',true);return}}catch(e){msg(why(e),true);return}
+  }
+  try{if(pickDir)await kv('readwrite',s=>s.put(pickDir,'dir'))}catch{msg('無法儲存資料夾設定，請確認不是無痕模式',true);return}
+  dir=pickDir;need=false;abErr='';ls.set('auto',c);autoUI();$('ab').close();toast(c.freq==='off'?'已關閉自動備份':'自動備份已設定：'+autoText(c));
+};
+autoInit();
 
 // 頁面更新版本時保留尚未送出的輸入
 const F=['nt','nc','nd','q','lt'];
