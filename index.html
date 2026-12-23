@@ -61,7 +61,7 @@ h1{font-size:18px;line-height:1.3;font-weight:600;margin:0 10px 20px}
 @media(max-width:640px){.find{flex:1 1 100%}#add{grid-template-columns:minmax(0,1fr) auto}#nt,.dl{grid-column:1/-1}#add{grid-template-areas:"a a" "d d" "c b"}#nt{grid-area:a}.dl{grid-area:d}#nc{grid-area:c}#nb{grid-area:b}}
 </style>
 <div id="app">
-<nav id="nav" aria-label="檢視"><div><h1>工作紀錄</h1><div class="nv"><a id="p-tasks" href="#tasks">工作待辦</a><div id="tabs" class="tabs"></div><a id="p-rotor" href="#rotor">轉子規格申請</a><div id="rtabs" class="tabs" hidden></div></div><div id="bk"><p>資料只存在這個瀏覽器<br><span id="bkt"></span></p><div><button type="button" id="bkx">備份</button><button type="button" id="bki">匯入</button><input type="file" id="bkf" accept=".json,application/json" hidden></div><button type="button" id="bka">設定自動備份</button></div><p id="ver">v1.9（2026/12/23）</p></div></nav>
+<nav id="nav" aria-label="檢視"><div><h1>工作紀錄</h1><div class="nv"><a id="p-tasks" href="#tasks">工作待辦</a><div id="tabs" class="tabs"></div><a id="p-rotor" href="#rotor">轉子規格申請</a><div id="rtabs" class="tabs" hidden></div></div><div id="bk"><p>資料只存在這個瀏覽器<br><span id="bkt"></span></p><div><button type="button" id="bkx">備份</button><button type="button" id="bki">匯入</button><input type="file" id="bkf" accept=".json,application/json" hidden></div><button type="button" id="bka">設定自動備份</button></div><p id="ver">v1.9.1（2026/12/23）</p></div></nav>
 <div id="main">
 <div id="msg" role="alert" hidden><span id="msgt"></span><button id="retry" type="button">重試</button></div>
 <section id="vtask">
@@ -196,8 +196,8 @@ textarea{width:100%;resize:vertical;display:block}
 .ad2{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.ad3{display:flex;gap:6px;align-items:center}.ad3 select{flex:1;padding-inline:8px}
 #abm{color:var(--ink)!important}#abm.bad{color:var(--red)!important}#abm:empty{display:none}
 .ad4{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.ad4 button:first-child{margin-inline-end:auto}
-#bk #bka{width:100%;margin-top:6px}#bk #bka.need{background:#fff;color:#12363d;font-weight:600}
-@media(max-width:899px){#bk #bka{width:auto;margin:0}}
+#bk #bka{width:100%;margin-top:6px;white-space:normal;line-height:1.45;padding:6px 8px}#bk #bka span{display:block;margin:0}#bk #bka.need{background:#fff;color:#12363d;font-weight:600}
+@media(max-width:899px){#bk #bka{width:auto;margin:0}#bk #bka span{display:inline}}
 </style>
 <dialog id="ab" aria-labelledby="abh"><form method="dialog" id="abf">
 <h2 id="abh">自動備份</h2>
@@ -615,7 +615,7 @@ async function writeTo(h){
 const why=e=>e?.name==='NotFoundError'?'找不到備份資料夾，請重新選擇':e?.name==='NotAllowedError'?'瀏覽器沒有寫入資料夾的權限':e?.name==='QuotaExceededError'?'磁碟空間不足':'無法寫入備份資料夾';
 function autoUI(){
   const c=ls.get('auto'),b=$('bka'),t=autoText(c);b.classList.toggle('need',need||!!abErr);
-  b.textContent=need?'允許自動備份':abErr?'自動備份失敗':t?'自動備份：'+t:'設定自動備份';
+  b.innerHTML=need?'允許自動備份':abErr?'自動備份失敗':t?'<span>自動備份</span> <span>'+esc(t)+'</span>':'設定自動備份';
 }
 async function autoRun(){
   const c=ls.get('auto');if(!c||c.freq==='off'||!dir||!ready||!rready||!count())return;
