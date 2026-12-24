@@ -61,7 +61,7 @@ h1{font-size:18px;line-height:1.3;font-weight:600;margin:0 10px 20px}
 @media(max-width:640px){.find{flex:1 1 100%}#add{grid-template-columns:minmax(0,1fr) auto}#nt,.dl{grid-column:1/-1}#add{grid-template-areas:"a a" "d d" "c b"}#nt{grid-area:a}.dl{grid-area:d}#nc{grid-area:c}#nb{grid-area:b}}
 </style>
 <div id="app">
-<nav id="nav" aria-label="檢視"><div><h1>工作紀錄</h1><div class="nv"><a id="p-tasks" href="#tasks">工作待辦</a><div id="tabs" class="tabs"></div><a id="p-rotor" href="#rotor">轉子規格申請</a><div id="rtabs" class="tabs" hidden></div></div><div id="bk"><p>資料只存在這個瀏覽器<br><span id="bkt"></span></p><div><button type="button" id="bkx">備份</button><button type="button" id="bki">匯入</button><input type="file" id="bkf" accept=".json,application/json" hidden></div><button type="button" id="bka">設定自動備份</button></div><p id="ver">v1.10（2026/12/24）</p></div></nav>
+<nav id="nav" aria-label="檢視"><div><h1>工作紀錄</h1><div class="nv"><a id="p-tasks" href="#tasks">工作待辦</a><div id="tabs" class="tabs"></div><a id="p-rotor" href="#rotor">轉子規格申請</a><div id="rtabs" class="tabs" hidden></div></div><div id="bk"><p>資料只存在這個瀏覽器<br><span id="bkt"></span></p><div><button type="button" id="bkx">備份</button><button type="button" id="bki">匯入</button><input type="file" id="bkf" accept=".json,application/json" hidden></div><button type="button" id="bka">設定自動備份</button></div><p id="ver">v1.11（2026/12/24）</p></div></nav>
 <div id="main">
 <div id="msg" role="alert" hidden><span id="msgt"></span><button id="retry" type="button">重試</button></div>
 <section id="vtask">
@@ -86,6 +86,7 @@ h1{font-size:18px;line-height:1.3;font-weight:600;margin:0 10px 20px}
 .rz::after{content:"";position:absolute;left:50%;top:11px;bottom:11px;width:1px;background:var(--line)}
 .rz:hover::after,.rz:focus-visible::after,.rz.on::after{width:3px;margin-left:-1px;top:4px;bottom:4px;background:var(--acc)}.hc:last-child .rz{display:none}
 .rzing,.rzing *{cursor:col-resize!important;user-select:none}
+.pn{display:grid}.op .pn em{font-style:normal;font-size:15px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .op>.due,.op>.up,.op>.ad,.op>.x,.pg em,.pill{overflow:hidden;text-overflow:ellipsis}
 .th button:hover,.th [data-dir]{color:var(--ink)}.th [data-dir]{font-weight:600}
 .th [data-dir="1"]::after{content:" ↑"}.th [data-dir="-1"]::after{content:" ↓"}
@@ -153,16 +154,16 @@ textarea{width:100%;resize:vertical;display:block}
 <ol id="logs"></ol>
 </div></aside></div></section>
 <style>
-.gr{display:grid;grid-template-columns:minmax(48px,var(--r-kind,52px)) minmax(160px,1fr) minmax(48px,var(--r-proj,110px)) minmax(48px,var(--r-applicant,76px)) minmax(48px,var(--r-applied,96px)) minmax(48px,var(--r-prog,168px)) minmax(48px,var(--r-issue,96px));gap:14px;align-items:center}
+.gr{display:grid;grid-template-columns:minmax(48px,var(--r-kind,52px)) minmax(160px,1fr) minmax(48px,var(--r-pn,110px)) minmax(48px,var(--r-proj,120px)) minmax(48px,var(--r-applicant,76px)) minmax(48px,var(--r-applied,96px)) minmax(48px,var(--r-prog,150px)) minmax(48px,var(--r-issue,96px));gap:14px;align-items:center}
 .rl .th{padding-left:16px}.rl .row{grid-template-columns:minmax(0,1fr)}.rl .op{padding-left:16px}
 .tag{border:1px solid var(--line);border-radius:4px;padding:1px 7px;justify-self:start;background:var(--card);white-space:nowrap}
 .op .tag{font-size:13px;color:var(--ink)}.op .tag.new{border-color:var(--acc);color:var(--acc);font-weight:600}
 .pg{display:grid;gap:5px}.pg i{display:flex;gap:3px}.pg i u{flex:1;height:5px;border-radius:2px;background:var(--line)}.pg i u.y{background:var(--acc)}
 .pg em{font-style:normal;font-size:13px;color:var(--ink);white-space:nowrap}
 .acts{display:flex;gap:8px;flex-wrap:wrap}
-@container(min-width:1100px){.gr{grid-template-columns:minmax(48px,var(--r-kind,60px)) minmax(160px,1fr) minmax(48px,var(--r-proj,.6fr)) minmax(48px,var(--r-applicant,120px)) minmax(48px,var(--r-applied,130px)) minmax(48px,var(--r-prog,240px)) minmax(48px,var(--r-issue,130px));gap:20px}}
-@container(max-width:860px){.gr{grid-template-columns:minmax(48px,var(--r-kind,52px)) minmax(160px,1fr) minmax(48px,var(--r-proj,110px)) minmax(48px,var(--r-applied,90px)) minmax(48px,var(--r-prog,160px))}.gr .x{display:none}}
-@container(max-width:660px){.gr.th{display:none}.op.gr{grid-template-columns:52px minmax(0,1fr) 124px;gap:3px 12px}.gr .pj{grid-area:2/2}.gr .ad{display:none}.gr .pg{grid-area:1/3/3/4}}
+@container(min-width:1300px){.gr{grid-template-columns:minmax(48px,var(--r-kind,60px)) minmax(160px,1fr) minmax(48px,var(--r-pn,150px)) minmax(48px,var(--r-proj,.6fr)) minmax(48px,var(--r-applicant,120px)) minmax(48px,var(--r-applied,130px)) minmax(48px,var(--r-prog,200px)) minmax(48px,var(--r-issue,130px));gap:20px}}
+@container(max-width:960px){.gr{grid-template-columns:minmax(48px,var(--r-kind,52px)) minmax(160px,1fr) minmax(100px,var(--r-pn,104px)) minmax(48px,var(--r-proj,100px)) minmax(48px,var(--r-applied,84px)) minmax(48px,var(--r-prog,140px))}.gr .x,.gr [data-c=prog] .rz{display:none}}
+@container(max-width:660px){.gr.th{display:none}.op.gr{grid-template-columns:52px minmax(0,1fr) 124px;gap:3px 12px}.gr .tag{grid-row:1/4}.gr .pn{grid-area:2/2}.gr .pj{grid-area:3/2}.gr .ad{display:none}.gr .pg{grid-area:1/3/4/4}}
 .bd h3+p{margin:-6px 0 0;font-size:13px;color:var(--dim)}
 .gt{display:grid;grid-template-columns:52px repeat(3,minmax(0,1fr)) 32px;gap:6px;align-items:center}
 .gt+.gt{margin-top:6px}.gt span{font-size:13px;line-height:1.3;color:var(--dim)}.gt span b{display:block;font-weight:500;color:var(--ink)}
@@ -483,7 +484,7 @@ const filled=r=>needG(r)?(r.samples||[]).filter(x=>x.peak||x.area||x.thd):[];
 const avg=(a,k)=>{const n=a.map(x=>num(x[k])).filter(v=>v!==null);return n.length?+(n.reduce((x,y)=>x+y,0)/n.length).toFixed(3):null};
 let dl=null,smKey='';
 const cur=()=>rsel==='new'?draft:rsel&&R[rsel];
-const rval=(r,k)=>k==='kind'?Object.keys(KIND).indexOf(r.kind):k==='model'?r.model||r.pn:k==='prog'?(closed(r)?1:steps(r).filter(([x])=>okD(r[x])).length/(steps(r).length+1)):r[k];
+const rval=(r,k)=>k==='kind'?Object.keys(KIND).indexOf(r.kind):k==='prog'?(closed(r)?1:steps(r).filter(([x])=>okD(r[x])).length/(steps(r).length+1)):r[k];
 function rrows(){
   const q=$('rq').value.trim().toLowerCase(),f=$('rf').value;
   return sorted('r',Object.entries(R).filter(([,r])=>rhit(rtab,r)&&(!f||r.kind===f)&&(!q||[KIND[r.kind],...RF.map(k=>r[k])].join('\n').toLowerCase().includes(q))),rval);
@@ -495,8 +496,9 @@ function drawR(){
   if(rready){const g=all.filter(gsWait).length;$('rsum').textContent=all.filter(r=>!closed(r)).length+' 件進行中'+(g?'，'+g+' 件待交樣品':'')}
   for(const k of['proj','model','applicant','pd'])$('l_'+k).innerHTML=[...new Set(all.map(r=>r[k]).filter(Boolean))].sort().map(v=>`<option value="${esc(v)}">`).join('');
   const rows=rrows();$('rcopy').disabled=!rows.length;$('rxls').disabled=!rows.length||!dl;$('rxls').textContent='輸出 Excel'+(rows.length?'（'+rows.length+' 筆）':'');
-  $('rlist').innerHTML=rows.length?`<div class="gr th">${head('r','kind','種類')+head('r','model','機種／料號')+head('r','proj','專案','pj')+head('r','applicant','申請人','x')+head('r','applied','申請日期','ad')+head('r','prog','進度')+head('r','issue','發行日期','x')}</div>`+rows.map(([id,r])=>`<div class="row${id===rsel?' on':''}"><button class="op gr" id="ro-${esc(id)}" data-ro="${esc(id)}"><span class="tag ${isNew(r)?'new':''}">${KIND[r.kind]||''}</span>
-<span class="ti"><b>${esc(r.model||r.pn||r.proj)}</b><span class="lg">${esc([r.model&&r.pn,r.rev&&'版次 '+r.rev,filled(r).length&&'樣品 '+filled(r).length+' 顆'].filter(Boolean).join('　'))}</span></span>
+  $('rlist').innerHTML=rows.length?`<div class="gr th">${head('r','kind','種類')+head('r','model','機種')+head('r','pn','料號','pn')+head('r','proj','專案','pj')+head('r','applicant','申請人','x')+head('r','applied','申請日期','ad')+head('r','prog','進度')+head('r','issue','發行日期','x')}</div>`+rows.map(([id,r])=>`<div class="row${id===rsel?' on':''}"><button class="op gr" id="ro-${esc(id)}" data-ro="${esc(id)}"><span class="tag ${isNew(r)?'new':''}">${KIND[r.kind]||''}</span>
+<span class="ti"><b>${esc(r.model||'—')}</b>${filled(r).length?`<span class="lg">樣品 ${filled(r).length} 顆</span>`:''}</span>
+<span class="pn"><em>${esc(r.pn||'—')}</em>${r.rev?`<span class="lg">版次 ${esc(r.rev)}</span>`:''}</span>
 <span class="cat pj">${esc(r.proj)}</span><span class="cat x">${esc(r.applicant)}</span><span class="ad">${esc(dt(r.applied))}</span>
 <span class="pg"><i>${steps(r).map(([k])=>`<u${okD(r[k])?' class="y"':''}></u>`).join('')}</i><em>${esc(prog(r))}</em></span><span class="x">${esc(dt(r.issue))}</span></button></div>`).join('')
     :`<div class="none">${!rready?'<b>讀取中…</b>':!all.length?'<b>還沒有申請紀錄</b>按「新增申請紀錄」建立第一筆':'<b>這裡沒有符合的紀錄</b>'}</div>`;
