@@ -53,7 +53,7 @@ h1{font-size:18px;line-height:1.3;font-weight:600;margin:0 10px 20px}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-bottom:16px}
 .top h2{font-size:22px;line-height:1.25;font-weight:600;margin:0}
 .sum{color:var(--dim);font-size:14px}.sum b{color:var(--red);font-weight:600}
-.find{display:flex;gap:8px;flex:0 1 400px}#q{flex:1 1 0}#fc{flex:0 1 130px}
+.find{display:flex;gap:8px;flex:0 1 400px}#q,#rq{flex:1 1 0}#fc,#rf{flex:0 1 130px}
 #add{display:grid;grid-template-columns:minmax(0,1fr) 130px 190px auto;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:16px}
 .dl{display:flex;align-items:center;gap:8px;white-space:nowrap}
 #msg{border:1px solid var(--red);color:var(--red);background:var(--card);border-radius:6px;padding:8px 12px;margin-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
@@ -61,7 +61,7 @@ h1{font-size:18px;line-height:1.3;font-weight:600;margin:0 10px 20px}
 @media(max-width:640px){.find{flex:1 1 100%}#add{grid-template-columns:minmax(0,1fr) auto}#nt,.dl{grid-column:1/-1}#add{grid-template-areas:"a a" "d d" "c b"}#nt{grid-area:a}.dl{grid-area:d}#nc{grid-area:c}#nb{grid-area:b}}
 </style>
 <div id="app">
-<nav id="nav" aria-label="檢視"><div><h1>工作紀錄</h1><div class="nv"><a id="p-tasks" href="#tasks">工作待辦</a><div id="tabs" class="tabs"></div><a id="p-rotor" href="#rotor">轉子規格申請</a><div id="rtabs" class="tabs" hidden></div></div><div id="bk"><p>資料只存在這個瀏覽器<br><span id="bkt"></span></p><div><button type="button" id="bkx">備份</button><button type="button" id="bki">匯入</button><input type="file" id="bkf" accept=".json,application/json" hidden></div><button type="button" id="bka">設定自動備份</button></div><p id="ver">v1.9.1（2026/12/23）</p></div></nav>
+<nav id="nav" aria-label="檢視"><div><h1>工作紀錄</h1><div class="nv"><a id="p-tasks" href="#tasks">工作待辦</a><div id="tabs" class="tabs"></div><a id="p-rotor" href="#rotor">轉子規格申請</a><div id="rtabs" class="tabs" hidden></div></div><div id="bk"><p>資料只存在這個瀏覽器<br><span id="bkt"></span></p><div><button type="button" id="bkx">備份</button><button type="button" id="bki">匯入</button><input type="file" id="bkf" accept=".json,application/json" hidden></div><button type="button" id="bka">設定自動備份</button></div><p id="ver">v1.9.2（2026/12/24）</p></div></nav>
 <div id="main">
 <div id="msg" role="alert" hidden><span id="msgt"></span><button id="retry" type="button">重試</button></div>
 <section id="vtask">
